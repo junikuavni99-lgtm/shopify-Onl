@@ -1,0 +1,12 @@
+<section class="section">
+  <div class="container" style="max-width:760px;">
+    <h1 style="font-size:2rem;">Order {{ order.name }}</h1>
+    <p class="muted">{{ order.created_at | date: '%B %d, %Y' }} · {{ order.financial_status_label }} · {{ order.fulfillment_status_label }}</p>
+    <ul class="rte">
+      {%- for line in order.line_items -%}
+        <li>{{ line.quantity }} × {{ line.title }} — {{ line.final_line_price | money }}</li>
+      {%- endfor -%}
+    </ul>
+    <p><strong>Total {{ order.total_price | money }}</strong></p>
+  </div>
+</section>

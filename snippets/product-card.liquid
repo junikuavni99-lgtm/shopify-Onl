@@ -1,0 +1,21 @@
+{%- assign variant = product.selected_or_first_available_variant -%}
+<article class="card" data-reveal>
+  <a href="{{ product.url }}" class="card__media" aria-label="{{ product.title | escape }}">
+    {%- if product.featured_image -%}
+      <img src="{{ product.featured_image | image_url: width: 700 }}"
+           alt="{{ product.featured_image.alt | default: product.title | escape }}"
+           width="700" height="700" loading="lazy">
+    {%- endif -%}
+    {%- if product.type != blank -%}<span class="badge">{{ product.type }}</span>{%- endif -%}
+    {%- unless product.available -%}<span class="badge badge--out">Sold out</span>{%- endunless -%}
+  </a>
+  <div class="card__body">
+    <h3 class="card__title"><a href="{{ product.url }}">{{ product.title }}</a></h3>
+    <p class="card__desc">{{ product.description | strip_html | truncate: 110 }}</p>
+    <div class="card__foot">
+      <span class="card__price">{{ product.price | money }}</span>
+      <button class="quick-add" type="button" data-quick-add data-variant-id="{{ variant.id }}"
+              aria-label="Add {{ product.title | escape }} to cart" {% unless product.available %}disabled{% endunless %}>+</button>
+    </div>
+  </div>
+</article>

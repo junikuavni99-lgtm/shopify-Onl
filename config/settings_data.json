@@ -1,0 +1,19 @@
+{
+  "current": {
+    "dark_mode": false,
+    "color_bg": "#faf6f0",
+    "color_text": "#2c211a",
+    "color_primary": "#4a3628",
+    "color_gold": "#c9a227",
+    "color_card": "#ffffff"
+  },
+  "presets": {
+    "Pawfect": {
+      "color_bg": "#faf6f0",
+      "color_text": "#2c211a",
+      "color_primary": "#4a3628",
+      "color_gold": "#c9a227",
+      "color_card": "#ffffff"
+    }
+  }
+}

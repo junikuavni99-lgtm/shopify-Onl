@@ -1,0 +1,8 @@
+<section class="section center">
+  <div class="container" style="max-width:520px;">
+    <span class="label">Gift card</span>
+    <h1 style="font-size:clamp(2rem,5vw,3rem);">{{ gift_card.balance | money }}</h1>
+    <p class="muted">Use this code at checkout.</p>
+    <p style="font-family:Fraunces,serif;font-size:1.4rem;letter-spacing:.1em;">{{ gift_card.code | format_code }}</p>
+  </div>
+</section>

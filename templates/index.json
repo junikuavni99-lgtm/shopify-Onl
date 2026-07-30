@@ -1,0 +1,51 @@
+{
+  "sections": {
+    "hero": { "type": "hero", "settings": {} },
+    "marquee": {
+      "type": "marquee",
+      "blocks": {
+        "b1": { "type": "text", "settings": { "text": "Couture grooming" } },
+        "b2": { "type": "text", "settings": { "text": "Chef-made treats" } },
+        "b3": { "type": "text", "settings": { "text": "Concierge care" } },
+        "b4": { "type": "text", "settings": { "text": "Very good animals" } }
+      },
+      "block_order": ["b1", "b2", "b3", "b4"],
+      "settings": { "reverse": false }
+    },
+    "services": {
+      "type": "bento-services",
+      "blocks": {
+        "s1": { "type": "service", "settings": { "emoji": "✂️", "title": "Couture grooming", "text": "Slow, gentle rituals tailored to coat and temperament.", "span": 2 } },
+        "s2": { "type": "service", "settings": { "emoji": "🍖", "title": "Chef-made nutrition", "text": "Small-batch meals and treats made from whole ingredients.", "span": 1 } },
+        "s3": { "type": "service", "settings": { "emoji": "🛏", "title": "Objects of comfort", "text": "Beds, coats and carriers built to live in your home.", "span": 1 } },
+        "s4": { "type": "service", "settings": { "emoji": "🩺", "title": "Concierge care", "text": "Wellness check-ins, on call, whenever you need them.", "span": 2 } }
+      },
+      "block_order": ["s1", "s2", "s3", "s4"],
+      "settings": {}
+    },
+    "featured": { "type": "featured-products", "settings": { "count": 8 } },
+    "story": { "type": "story", "settings": {} },
+    "marquee2": {
+      "type": "marquee",
+      "blocks": {
+        "b1": { "type": "text", "settings": { "text": "Good dogs only" } },
+        "b2": { "type": "text", "settings": { "text": "Made in small batches" } },
+        "b3": { "type": "text", "settings": { "text": "Cats welcome too" } },
+        "b4": { "type": "text", "settings": { "text": "Pawfect" } }
+      },
+      "block_order": ["b1", "b2", "b3", "b4"],
+      "settings": { "reverse": true }
+    },
+    "faq": {
+      "type": "faq",
+      "blocks": {
+        "f1": { "type": "item", "settings": { "question": "How long does delivery take?", "answer": "Most orders leave the atelier within 48 hours." } },
+        "f2": { "type": "item", "settings": { "question": "Do you ship internationally?", "answer": "Yes — rates are calculated at checkout." } },
+        "f3": { "type": "item", "settings": { "question": "Can I return an item?", "answer": "Unused items can be returned within 30 days." } }
+      },
+      "block_order": ["f1", "f2", "f3"],
+      "settings": {}
+    }
+  },
+  "order": ["hero", "marquee", "services", "featured", "story", "marquee2", "faq"]
+}

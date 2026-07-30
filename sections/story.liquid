@@ -1,0 +1,22 @@
+<section class="section" id="story">
+  <div class="container" style="max-width: 900px;">
+    <span class="label">{{ section.settings.eyebrow }}</span>
+    <h2 style="font-size: clamp(1.8rem, 4.5vw, 3.2rem); line-height: 1.15; margin-top: 1.5rem;">
+      {%- assign words = section.settings.text | split: ' ' -%}
+      {%- for word in words -%}
+        <span data-reveal style="display:inline-block;">{{ word }}</span>{% unless forloop.last %} {% endunless %}
+      {%- endfor -%}
+    </h2>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Story",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Our story" },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "We started with one stubborn terrier, a bathtub and a belief that animals deserve the same craft, patience and beauty we reserve for ourselves." }
+  ],
+  "presets": [{ "name": "Story" }]
+}
+{% endschema %}

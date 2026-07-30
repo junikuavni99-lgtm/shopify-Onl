@@ -1,0 +1,12 @@
+<section class="section">
+  <div class="container" style="max-width:420px;">
+    <h1 style="font-size:2rem;">Login</h1>
+    {% form 'customer_login' %}
+      {{ form.errors | default_errors }}
+      <input type="email" name="customer[email]" placeholder="Email" required style="width:100%;padding:.9rem 1.2rem;border-radius:999px;border:1px solid var(--border);background:transparent;color:inherit;margin-bottom:.6rem;">
+      <input type="password" name="customer[password]" placeholder="Password" style="width:100%;padding:.9rem 1.2rem;border-radius:999px;border:1px solid var(--border);background:transparent;color:inherit;margin-bottom:.9rem;">
+      <button class="btn btn--full" type="submit">Sign in</button>
+    {% endform %}
+    <p class="muted" style="margin-top:1rem;"><a href="{{ routes.account_register_url }}">Create an account</a></p>
+  </div>
+</section>

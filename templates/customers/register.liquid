@@ -1,0 +1,12 @@
+<section class="section">
+  <div class="container" style="max-width:420px;">
+    <h1 style="font-size:2rem;">Create account</h1>
+    {% form 'create_customer' %}
+      {{ form.errors | default_errors }}
+      <input type="text" name="customer[first_name]" placeholder="First name" style="width:100%;padding:.9rem 1.2rem;border-radius:999px;border:1px solid var(--border);background:transparent;color:inherit;margin-bottom:.6rem;">
+      <input type="email" name="customer[email]" placeholder="Email" required style="width:100%;padding:.9rem 1.2rem;border-radius:999px;border:1px solid var(--border);background:transparent;color:inherit;margin-bottom:.6rem;">
+      <input type="password" name="customer[password]" placeholder="Password" style="width:100%;padding:.9rem 1.2rem;border-radius:999px;border:1px solid var(--border);background:transparent;color:inherit;margin-bottom:.9rem;">
+      <button class="btn btn--full" type="submit">Join the pack</button>
+    {% endform %}
+  </div>
+</section>

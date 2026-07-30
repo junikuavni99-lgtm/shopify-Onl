@@ -1,0 +1,42 @@
+<section class="section">
+  <div class="container" style="max-width: 820px;">
+    <h1 style="font-size: clamp(2rem,5vw,3.2rem);">Your basket</h1>
+
+    {%- if cart.item_count == 0 -%}
+      <p class="muted">Nothing here yet — your pet is waiting. 🐾</p>
+      <a class="btn" href="{{ routes.all_products_collection_url }}">Shop the collection</a>
+    {%- else -%}
+      <form action="{{ routes.cart_url }}" method="post" novalidate style="margin-top: 2rem;">
+        {%- for line in cart.items -%}
+          <div class="cart-line" style="margin-bottom:.8rem;">
+            {%- if line.image -%}
+              <img src="{{ line.image | image_url: width: 160 }}" alt="{{ line.title | escape }}" width="52" height="52" loading="lazy">
+            {%- endif -%}
+            <div class="cart-line__info">
+              <p><a href="{{ line.url }}">{{ line.product.title }}</a></p>
+              <small>{{ line.final_price | money }}{% unless line.variant.title contains 'Default' %} · {{ line.variant.title }}{% endunless %}</small>
+            </div>
+            <div class="qty">
+              <a href="{{ routes.cart_change_url }}?line={{ forloop.index }}&quantity={{ line.quantity | minus: 1 }}" aria-label="Decrease quantity">&minus;</a>
+              <span style="width:22px;text-align:center;font-weight:600;">{{ line.quantity }}</span>
+              <a href="{{ routes.cart_change_url }}?line={{ forloop.index }}&quantity={{ line.quantity | plus: 1 }}" aria-label="Increase quantity">+</a>
+              <a href="{{ routes.cart_change_url }}?line={{ forloop.index }}&quantity=0" aria-label="Remove item">×</a>
+            </div>
+          </div>
+        {%- endfor -%}
+
+        <div class="cart-foot" style="border:0;padding-inline:0;">
+          <div class="cart-foot__row">
+            <span class="muted">Subtotal</span>
+            <strong>{{ cart.total_price | money }}</strong>
+          </div>
+          <button class="btn" type="submit" name="checkout">Checkout</button>
+        </div>
+      </form>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{ "name": "Cart" }
+{% endschema %}

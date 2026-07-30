@@ -1,0 +1,16 @@
+<section class="section">
+  <div class="container">
+    <div class="head-row"><div><span class="label">Journal</span><h2>{{ blog.title }}</h2></div></div>
+    <div class="grid grid--4">
+      {%- for article in blog.articles -%}
+        <a class="card" href="{{ article.url }}">
+          <div class="card__media">
+            {%- if article.image -%}<img src="{{ article.image | image_url: width: 600 }}" alt="{{ article.title | escape }}" width="600" height="600" loading="lazy">{%- endif -%}
+          </div>
+          <div class="card__body"><h3 class="card__title">{{ article.title }}</h3>
+          <p class="card__desc">{{ article.excerpt_or_content | strip_html | truncate: 110 }}</p></div>
+        </a>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>

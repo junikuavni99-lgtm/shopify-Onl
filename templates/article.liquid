@@ -1,0 +1,7 @@
+<section class="section">
+  <div class="container" style="max-width:760px;">
+    <span class="label">{{ article.published_at | date: '%B %d, %Y' }}</span>
+    <h1 style="font-size:clamp(2rem,5vw,3.2rem);">{{ article.title }}</h1>
+    <div class="rte">{{ article.content }}</div>
+  </div>
+</section>

@@ -1,0 +1,17 @@
+<section class="section">
+  <div class="container" style="max-width:760px;">
+    <h1 style="font-size:2rem;">Account</h1>
+    <p class="muted">{{ customer.email }} · <a href="{{ routes.account_logout_url }}">Log out</a></p>
+    <h2 style="font-size:1.3rem;margin-top:2rem;">Orders</h2>
+    {%- if customer.orders.size == 0 -%}
+      <p class="muted">No orders yet.</p>
+    {%- else -%}
+      <ul class="rte">
+        {%- for order in customer.orders -%}
+          <li><a href="{{ order.customer_url }}">{{ order.name }}</a> — {{ order.created_at | date: '%b %d, %Y' }} — {{ order.total_price | money }} — {{ order.fulfillment_status_label }}</li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+    <p style="margin-top:1.5rem;"><a href="{{ routes.account_addresses_url }}">Manage addresses</a></p>
+  </div>
+</section>

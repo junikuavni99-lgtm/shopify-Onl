@@ -1,0 +1,66 @@
+{%- assign variant = product.selected_or_first_available_variant -%}
+<section class="section">
+  <div class="container">
+    <a class="muted" href="{{ collection.url | default: routes.all_products_collection_url }}">&larr; Back</a>
+
+    <div class="product" style="margin-top: 1.5rem;">
+      <div class="product__gallery">
+        {%- if product.featured_image -%}
+          <img src="{{ product.featured_image | image_url: width: 1200 }}"
+               alt="{{ product.featured_image.alt | default: product.title | escape }}"
+               width="1200" height="1200">
+        {%- endif -%}
+      </div>
+
+      <div>
+        {%- if product.type != blank -%}<span class="badge">{{ product.type }}</span>{%- endif -%}
+        <h1 style="font-size: clamp(2rem, 4vw, 3rem); margin: 1rem 0 0;">{{ product.title }}</h1>
+
+        {% form 'product', product, class: 'product-form' %}
+          <input type="hidden" name="id" value="{{ variant.id }}">
+          <div class="product__price" data-variant-price>{{ variant.price | money }}</div>
+          <div class="product__desc rte">{{ product.description }}</div>
+
+          {%- if product.variants.size > 1 -%}
+            <div class="variant-pills">
+              {%- for v in product.variants -%}
+                <label>
+                  <input type="radio" name="variant-option" value="{{ v.id }}" data-variant-input
+                         data-price="{{ v.price | money }}" data-available="{{ v.available }}"
+                         {% if v.id == variant.id %}checked{% endif %} {% unless v.available %}disabled{% endunless %}>
+                  <span>{{ v.title }}</span>
+                </label>
+              {%- endfor -%}
+            </div>
+          {%- endif -%}
+
+          <button class="btn" type="submit" style="margin-top: 1.5rem;" {% unless variant.available %}disabled{% endunless %}>
+            {% if variant.available %}Add to cart{% else %}Sold out{% endif %}
+          </button>
+        {% endform %}
+      </div>
+    </div>
+  </div>
+</section>
+
+{%- assign related = collections.all.products -%}
+{%- if related.size > 1 -%}
+  <section class="section" style="padding-top:0;">
+    <div class="container">
+      <div class="head-row"><div><span class="label">More</span><h2 style="font-size:clamp(1.6rem,3vw,2.4rem);">You may also like</h2></div></div>
+      <div class="grid grid--4">
+        {%- assign shown = 0 -%}
+        {%- for p in related -%}
+          {%- if p.id != product.id and shown < 4 -%}
+            {% render 'product-card', product: p %}
+            {%- assign shown = shown | plus: 1 -%}
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    </div>
+  </section>
+{%- endif -%}
+
+{% schema %}
+{ "name": "Product" }
+{% endschema %}

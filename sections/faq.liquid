@@ -1,0 +1,46 @@
+<section class="section faq" id="faq">
+  <div class="container" style="max-width: 820px;">
+    <div class="head-row">
+      <div>
+        <span class="label">{{ section.settings.eyebrow }}</span>
+        <h2>{{ section.settings.heading }}</h2>
+      </div>
+    </div>
+    {%- for block in section.blocks -%}
+      <details {{ block.shopify_attributes }}>
+        <summary>{{ block.settings.question }}</summary>
+        <p>{{ block.settings.answer }}</p>
+      </details>
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "FAQ",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Questions" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Good to know" }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Question",
+      "settings": [
+        { "type": "text", "id": "question", "label": "Question", "default": "How long does delivery take?" },
+        { "type": "textarea", "id": "answer", "label": "Answer", "default": "Most orders leave the atelier within 48 hours." }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "FAQ",
+      "blocks": [
+        { "type": "item" },
+        { "type": "item", "settings": { "question": "Do you ship internationally?", "answer": "Yes — rates are calculated at checkout." } },
+        { "type": "item", "settings": { "question": "Can I return an item?", "answer": "Unused items can be returned within 30 days." } }
+      ]
+    }
+  ]
+}
+{% endschema %}

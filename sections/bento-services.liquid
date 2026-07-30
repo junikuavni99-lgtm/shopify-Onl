@@ -1,0 +1,52 @@
+<section class="section" id="services">
+  <div class="container">
+    <div class="head-row">
+      <div>
+        <span class="label">{{ section.settings.eyebrow }}</span>
+        <h2>{{ section.settings.heading }}</h2>
+      </div>
+    </div>
+    <div class="bento">
+      {%- for block in section.blocks -%}
+        <div class="bento__cell" data-reveal {{ block.shopify_attributes }} style="grid-column: span {{ block.settings.span }};">
+          <div class="emoji">{{ block.settings.emoji }}</div>
+          <h3 style="margin: .8rem 0 .4rem;">{{ block.settings.title }}</h3>
+          <p class="muted" style="margin:0;">{{ block.settings.text }}</p>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Bento services",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Services" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Care, considered" }
+  ],
+  "blocks": [
+    {
+      "type": "service",
+      "name": "Service",
+      "settings": [
+        { "type": "text", "id": "emoji", "label": "Icon", "default": "✂️" },
+        { "type": "text", "id": "title", "label": "Title", "default": "Couture grooming" },
+        { "type": "textarea", "id": "text", "label": "Text", "default": "Slow, gentle rituals tailored to coat and temperament." },
+        { "type": "range", "id": "span", "label": "Width", "min": 1, "max": 2, "step": 1, "default": 1 }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Bento services",
+      "blocks": [
+        { "type": "service", "settings": { "emoji": "✂️", "title": "Couture grooming", "span": 2 } },
+        { "type": "service", "settings": { "emoji": "🍖", "title": "Chef-made nutrition", "text": "Small-batch meals and treats made from whole ingredients." } },
+        { "type": "service", "settings": { "emoji": "🛏", "title": "Objects of comfort", "text": "Beds, coats and carriers built to live in your home." } },
+        { "type": "service", "settings": { "emoji": "🩺", "title": "Concierge care", "text": "Wellness check-ins, on call, whenever you need them." } }
+      ]
+    }
+  ]
+}
+{% endschema %}

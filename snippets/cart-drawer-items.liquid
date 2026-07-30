@@ -1,0 +1,35 @@
+{%- if cart.item_count == 0 -%}
+  <div class="cart-lines">
+    <p class="cart-empty">Nothing here yet — your pet is waiting. 🐾</p>
+  </div>
+{%- else -%}
+  <div class="cart-lines">
+    {%- for line in cart.items -%}
+      <div class="cart-line">
+        {%- if line.image -%}
+          <img src="{{ line.image | image_url: width: 120 }}" alt="{{ line.title | escape }}" width="52" height="52" loading="lazy">
+        {%- endif -%}
+        <div class="cart-line__info">
+          <p>{{ line.product.title }}</p>
+          <small>{{ line.final_price | money }}{% unless line.variant.title contains 'Default' %} · {{ line.variant.title }}{% endunless %}</small>
+        </div>
+        <div class="qty">
+          <button type="button" data-cart-change data-line="{{ forloop.index }}" data-quantity="{{ line.quantity | minus: 1 }}" aria-label="Decrease quantity">&minus;</button>
+          <span style="width:22px;text-align:center;font-weight:600;">{{ line.quantity }}</span>
+          <button type="button" data-cart-change data-line="{{ forloop.index }}" data-quantity="{{ line.quantity | plus: 1 }}" aria-label="Increase quantity">+</button>
+          <button type="button" data-cart-change data-line="{{ forloop.index }}" data-quantity="0" aria-label="Remove item">×</button>
+        </div>
+      </div>
+    {%- endfor -%}
+  </div>
+{%- endif -%}
+
+<div class="cart-foot">
+  <div class="cart-foot__row">
+    <span class="muted">Subtotal</span>
+    <strong>{{ cart.total_price | money }}</strong>
+  </div>
+  <form action="{{ routes.cart_url }}" method="post">
+    <button class="btn btn--full" type="submit" name="checkout" {% if cart.item_count == 0 %}disabled{% endif %}>Checkout</button>
+  </form>
+</div>

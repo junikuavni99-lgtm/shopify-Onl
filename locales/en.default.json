@@ -1,0 +1,37 @@
+{
+  "general": {
+    "search": {
+      "search": "Search",
+      "placeholder": "Search products",
+      "results_with_count": "{{ count }} results"
+    },
+    "404": {
+      "title": "This page ran off with a tennis ball",
+      "subtext": "The page you were looking for could not be found."
+    },
+    "pagination": {
+      "previous": "Previous",
+      "next": "Next"
+    }
+  },
+  "products": {
+    "product": {
+      "add_to_cart": "Add to cart",
+      "sold_out": "Sold out",
+      "quantity": "Quantity"
+    }
+  },
+  "cart": {
+    "general": {
+      "title": "Your basket",
+      "empty": "Nothing here yet — your pet is waiting.",
+      "subtotal": "Subtotal",
+      "checkout": "Checkout",
+      "remove": "Remove"
+    }
+  },
+  "customer": {
+    "account": { "title": "Account" },
+    "login": { "title": "Login" }
+  }
+}

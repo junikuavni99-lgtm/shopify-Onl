@@ -1,0 +1,34 @@
+<div class="marquee-band" aria-hidden="true">
+  <div class="marquee {% if section.settings.reverse %}marquee--rev{% endif %}">
+    {% for i in (1..2) %}
+      {% for block in section.blocks %}
+        <span>{{ block.settings.text }} <span class="gold">✳</span></span>
+      {% endfor %}
+    {% endfor %}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Marquee",
+  "settings": [{ "type": "checkbox", "id": "reverse", "label": "Reverse direction", "default": false }],
+  "blocks": [
+    {
+      "type": "text",
+      "name": "Slogan",
+      "settings": [{ "type": "text", "id": "text", "label": "Slogan", "default": "Very good animals" }]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Marquee",
+      "blocks": [
+        { "type": "text", "settings": { "text": "Couture grooming" } },
+        { "type": "text", "settings": { "text": "Chef-made treats" } },
+        { "type": "text", "settings": { "text": "Concierge care" } },
+        { "type": "text", "settings": { "text": "Very good animals" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

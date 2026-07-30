@@ -1,0 +1,11 @@
+<section class="section">
+  <div class="container" style="max-width:760px;">
+    <h1 style="font-size:2rem;">Addresses</h1>
+    {%- for address in customer.addresses -%}
+      <div class="rte" style="border:1px solid var(--border);border-radius:18px;padding:1rem;margin-bottom:.8rem;">
+        {{ address | format_address }}
+      </div>
+    {%- endfor -%}
+    <p><a href="{{ routes.account_url }}">Back to account</a></p>
+  </div>
+</section>

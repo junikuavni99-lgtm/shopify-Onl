@@ -1,0 +1,18 @@
+<section class="section">
+  <div class="container">
+    <div class="head-row"><div><span class="label">Browse</span><h2>Collections</h2></div></div>
+    <div class="grid grid--4">
+      {%- for collection in collections -%}
+        <a class="card" href="{{ collection.url }}">
+          <div class="card__media">
+            {%- if collection.featured_image -%}
+              <img src="{{ collection.featured_image | image_url: width: 600 }}" alt="{{ collection.title | escape }}" width="600" height="600" loading="lazy">
+            {%- endif -%}
+          </div>
+          <div class="card__body"><h3 class="card__title">{{ collection.title }}</h3>
+          <p class="card__desc">{{ collection.products_count }} products</p></div>
+        </a>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
